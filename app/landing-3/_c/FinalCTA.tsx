@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import DefenseSphere from "./DefenseSphere";
 import ServicesGlobe from "./ServicesGlobe";
 import { Button, EASE_OUT, Eyebrow, Lines, Reveal } from "./ui";
@@ -21,14 +21,8 @@ const hud = [
 export default function FinalCTA() {
   const [v, setV] = useState("a");
 
-  useEffect(() => {
-    const m = window.location.hash.match(/cta-([ab])/);
-    if (m) setV(m[1]);
-  }, []);
-  const pick = (id: string) => {
-    setV(id);
-    window.history.replaceState(null, "", `#cta-${id}`);
-  };
+  // Services globe is always the default; the switcher only previews option B.
+  const pick = (id: string) => setV(id);
 
   return (
     <section className={`ax-cta ax-cta-v-${v}`} id="contact">
