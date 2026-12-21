@@ -1,26 +1,11 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Outfit } from "next/font/google";
+import { cormorant, outfit } from "./_fonts/site-fonts";
 import "./globals.css";
 import "./landing.css";
 import "./pages.css";
 import "./assistant.css";
 import Assistant from "./components/Assistant";
 import ScrollToTop from "./components/ScrollToTop";
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["300", "400", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-outfit",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Auxgens — Securing Your Digital Future",
