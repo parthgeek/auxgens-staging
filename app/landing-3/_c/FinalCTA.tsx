@@ -2,7 +2,6 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { PiArrowsClockwiseLight, PiPulseLight, PiShieldCheckLight } from "react-icons/pi";
 import DefenseSphere from "./DefenseSphere";
 import ServicesGlobe from "./ServicesGlobe";
 import { Button, EASE_OUT, Eyebrow, Lines, Reveal } from "./ui";
@@ -11,12 +10,6 @@ import { Button, EASE_OUT, Eyebrow, Lines, Reveal } from "./ui";
 const options = [
   { id: "a", name: "Services globe" },
   { id: "b", name: "Defence sphere" },
-];
-
-const principles = [
-  { icon: PiPulseLight, k: "01", t: "Monitor", d: "AI-assisted visibility & detection" },
-  { icon: PiShieldCheckLight, k: "02", t: "Protect", d: "Adaptive defence & containment" },
-  { icon: PiArrowsClockwiseLight, k: "03", t: "Recover", d: "Rapid response & resilience" },
 ];
 
 const hud = [
@@ -104,34 +97,6 @@ export default function FinalCTA() {
             contact@auxgens.net
           </Button>
         </Reveal>
-
-        <AnimatePresence>
-          {v === "b" && (
-            <motion.div
-              className="ax-hero-principles ax-cta-principles"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.6, ease: EASE_OUT }}
-            >
-              {principles.map((p) => {
-                const Icon = p.icon;
-                return (
-                  <div className="ax-principle" key={p.t}>
-                    <span className="ax-principle-ico" aria-hidden="true">
-                      <Icon />
-                    </span>
-                    <span>
-                      <small>{p.k}</small>
-                      <strong>{p.t}</strong>
-                      <em>{p.d}</em>
-                    </span>
-                  </div>
-                );
-              })}
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
 
       <div className="hx-switch ax-cta-switch" role="tablist" aria-label="Preview CTA visual">
