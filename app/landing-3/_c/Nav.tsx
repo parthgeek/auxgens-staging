@@ -20,6 +20,22 @@ export function Mark({ size = 30 }: { size?: number }) {
   );
 }
 
+/** Complete Auxgens logo: shield, wordmark (cut from the brand artwork) and tagline. */
+export function Logo({ size = 40 }: { size?: number }) {
+  return (
+    <span className="ax-lockup" aria-hidden="true">
+      <Mark size={size} />
+      <span className="ax-lockup-text">
+        <img src="/auxgens-wordmark.png" alt="" />
+        <small>
+          Securing today for
+          <br />a better tomorrow
+        </small>
+      </span>
+    </span>
+  );
+}
+
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const [compact, setCompact] = useState(false);
@@ -51,8 +67,7 @@ export default function Nav() {
         transition={{ duration: 1, delay: 0.2, ease: EASE_OUT }}
       >
         <a href="/landing-3" className="ax-nav-brand" aria-label="Auxgens home">
-          <Mark />
-          <span>Auxgens</span>
+          <Logo />
         </a>
         <nav className="ax-nav-links" aria-label="Main">
           {links.map((l) => (

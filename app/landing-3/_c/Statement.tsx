@@ -6,19 +6,17 @@ import { Eyebrow } from "./ui";
 
 type Token = { w: string; em?: boolean };
 
-const text: Token[] = [
-  ..."Most breaches are not a".split(" ").map((w) => ({ w })),
-  { w: "tooling", em: true },
-  { w: "problem." },
-  ..."They are a".split(" ").map((w) => ({ w })),
-  { w: "visibility", em: true },
-  { w: "problem." },
-  ..."Alerts nobody correlates, controls that exist only on paper, and evidence assembled the night before the audit. We close that gap —".split(" ").map((w) => ({ w })),
-  { w: "first,", em: true },
-  ..."so every layer of your business has something solid to".split(" ").map((w) => ({ w })),
-  { w: "stand", em: true },
-  { w: "on." },
+const plain = (s: string): Token[] => s.split(" ").map((w) => ({ w }));
+
+/* One entry per line. */
+const lines: Token[][] = [
+  [...plain("Most breaches are not a"), { w: "tooling", em: true }, { w: "problem." }],
+  [...plain("They are a"), { w: "visibility", em: true }, { w: "problem." }],
+  [...plain("We watch"), { w: "every layer,", em: true }, ...plain("day and night,")],
+  [...plain("and keep your audit evidence"), { w: "ready.", em: true }],
 ];
+const total = lines.flat().length;
+const offsets = lines.map((_, l) => lines.slice(0, l).flat().length);
 
 function Word({ t, i, n, p }: { t: Token; i: number; n: number; p: MotionValue<number> }) {
   const start = i / n;
@@ -43,8 +41,12 @@ export default function Statement() {
           <Eyebrow>The real problem</Eyebrow>
         </div>
         <p className="ax-statement-text" ref={ref}>
-          {text.map((t, i) => (
-            <Word key={i} t={t} i={i} n={text.length} p={scrollYProgress} />
+          {lines.map((line, l) => (
+            <span className="ax-statement-line" key={l}>
+              {line.map((t, i) => (
+                <Word key={i} t={t} i={offsets[l] + i} n={total} p={scrollYProgress} />
+              ))}
+            </span>
           ))}
         </p>
       </div>

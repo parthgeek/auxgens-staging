@@ -50,9 +50,9 @@ export default function Hero() {
               mount
               delay={0.35}
               lines={[
-                <>Secure every layer.</>,
+                <>Securing today</>,
                 <>
-                  <em>Prove</em> every control.
+                  for a better <em>tomorrow.</em>
                 </>,
               ]}
             />

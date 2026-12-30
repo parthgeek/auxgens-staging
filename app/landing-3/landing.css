@@ -1642,3 +1642,72 @@
 @media (max-width: 860px) { .hx-plate-logo { width: 124px; height: 124px; margin: -62px 0 0 -62px; } }
 .hx-plate-logo { width: 210px; height: 210px; margin: -105px 0 0 -105px; top: 42%; }
 @media (max-width: 860px) { .hx-plate-logo { width: 150px; height: 150px; margin: -75px 0 0 -75px; } }
+
+/* ═════════════ FEEDBACK ROUND — 30 Dec ═════════════ */
+
+/* complete logo: shield + wordmark + tagline */
+.ax-lockup { display: inline-flex; align-items: center; gap: 0.6rem; }
+.ax-lockup-text { display: flex; flex-direction: column; gap: 4px; }
+.ax-lockup-text img { display: block; height: 14px; width: auto; align-self: flex-start; }
+.ax-lockup-text small { font-size: 8.5px; line-height: 1.2; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; white-space: nowrap; color: #b7ec8f; }
+.ax-footer .ax-lockup { gap: 0.9rem; }
+.ax-footer .ax-lockup-text { gap: 7px; }
+.ax-footer .ax-lockup-text img { height: 24px; }
+.ax-footer .ax-lockup-text small { font-size: 13px; line-height: 1.25; }
+.ax-footer-mail { margin-top: 1.6rem; }
+
+/* partner logos fill their cards; heights offset the blank padding inside each source file */
+.ax-logo img, .ax-logo-boi img, .ax-logo-ibs img {
+  position: absolute; top: 50%; left: 50%; translate: -50% -50%;
+  width: auto; max-width: none; height: calc(var(--h) * var(--k, 1)); max-height: none;
+}
+.ax-logo-dell { --h: 46px; }
+.ax-logo-rsa { --h: 52px; }
+.ax-logo-versa { --h: 48px; }
+.ax-logo-ssrvm { --h: 98px; }
+.ax-logo-ibs { --h: 186px; }
+.ax-logo-seceon { --h: 54px; }
+.ax-logo-docq { --h: 72px; }
+.ax-logo-virtusa { --h: 47px; }
+.ax-logo-boi { --h: 66px; }
+@media (max-width: 767px) { .ax-logo { --k: 0.8; } }
+
+/* CISOPrime film */
+.ax-platform { padding-bottom: clamp(7rem, 11vw, 10rem); }
+.ax-film {
+  position: relative; max-width: 1120px; margin-inline: auto; border-radius: 26px; overflow: hidden; background: #04160c;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 50px 100px -40px rgba(0, 0, 0, 0.7);
+}
+.ax-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; cursor: pointer; }
+.ax-film-controls { position: absolute; left: 1rem; bottom: 1rem; display: flex; gap: 0.5rem; }
+.ax-film-controls button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-width: 44px; height: 44px; padding: 0 0.95rem;
+  border-radius: 999px; font-size: 0.85rem; font-weight: 500; color: #fff !important; cursor: pointer;
+  background: rgba(8, 30, 18, 0.72) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: background 0.3s;
+}
+.ax-film-controls button:hover { background: rgba(22, 66, 41, 0.95) !important; }
+.ax-film-controls button:focus-visible { outline: 2px solid var(--ax-lime); outline-offset: 2px; }
+@media (max-width: 767px) {
+  .ax-film { border-radius: 16px; }
+  /* keep the buttons off the small picture */
+  .ax-film-controls { position: static; padding: 0.7rem; }
+}
+
+/* flag under the office clock */
+.ax-office-top { align-items: flex-start; }
+.ax-office-time { display: flex; flex-direction: column; align-items: flex-end; gap: 0.7rem; }
+.ax-flag { display: block; width: 54px; border-radius: 5px; overflow: hidden; box-shadow: 0 0 0 1px rgba(13, 26, 17, 0.12), 0 6px 14px -8px rgba(13, 26, 17, 0.4); }
+.ax-flag svg { display: block; width: 100%; height: auto; }
+
+@media (max-width: 767px) {
+  .ax-office-top { flex-direction: column; }
+  .ax-office-time { align-items: flex-start; }
+}
+
+/* footer wordmark more visible */
+.ax-footer-word { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.14) 90%); line-height: 1; padding-bottom: 0.08em; margin-top: 2.5rem; } /* room for the g descender */
+
+/* statement: four set lines, sized to stay four on phones */
+.ax-statement-line { display: block; }
+@media (max-width: 767px) { .ax-statement-text { font-size: 5vw; line-height: 1.35; } }

@@ -3,6 +3,7 @@
 import { animate, motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { PiCheckLight } from "react-icons/pi";
+import Flag from "./Flag";
 import { EASE_OUT, Eyebrow, Lines, Reveal, Stagger, rise } from "./ui";
 
 function Count({ to, suffix = "" }: { to: number; suffix?: string }) {
@@ -37,8 +38,8 @@ const why = [
 ];
 
 const offices = [
-  { city: "Bengaluru", country: "India operations", tz: "Asia/Kolkata", addr: "Brigade Meadows, Udayapura, Bengaluru 560082" },
-  { city: "Austin", country: "United States operations", tz: "America/Chicago", addr: "Office 242, 1205 BMC Drive, Cedar Park, TX 78613" },
+  { city: "Bengaluru", flag: "in" as const, country: "India operations", tz: "Asia/Kolkata", addr: "Brigade Meadows, Udayapura, Bengaluru 560082" },
+  { city: "Austin", flag: "us" as const, country: "United States operations", tz: "America/Chicago", addr: "Office 242, 1205 BMC Drive, Cedar Park, TX 78613" },
 ];
 
 function Clock({ tz }: { tz: string }) {
@@ -110,8 +111,11 @@ export default function Proof() {
               <div className="ax-bezel-core">
                 <div className="ax-office-top">
                   <span className="ax-mono">{o.country}</span>
-                  <span className="ax-office-live">
-                    <i aria-hidden="true" /> Local time <Clock tz={o.tz} />
+                  <span className="ax-office-time">
+                    <span className="ax-office-live">
+                      <i aria-hidden="true" /> Local time <Clock tz={o.tz} />
+                    </span>
+                    <Flag code={o.flag} />
                   </span>
                 </div>
                 <h3>{o.city}</h3>

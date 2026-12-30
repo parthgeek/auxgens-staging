@@ -138,7 +138,7 @@ export default function ShieldRings() {
         </div>
 
         <Reveal className="ax-rings-visual" y={60}>
-          <svg viewBox="0 0 640 640" role="img" aria-label="Three concentric rings: governance, cyber security, information security, protecting your business at the core">
+          <svg viewBox="0 0 640 640" role="img" aria-label="Three concentric rings: governance, cyber security, information security, around the Auxgens shield">
             <defs>
               <radialGradient id="axCore" cx="50%" cy="45%" r="60%">
                 <stop offset="0%" stopColor="#222220" />
@@ -214,10 +214,7 @@ export default function ShieldRings() {
 
             <circle cx={CX} cy={CX} r={88} fill="url(#axCore)" />
             <circle cx={CX} cy={CX} r={88} className="ax-core-edge" />
-            <image href="/auxgens-logo-transparent.png" x={CX - 62} y={CX - 70} width={124} height={124} />
-            <text x={CX} y={CX + 52} textAnchor="middle" className="ax-core-label">
-              YOUR BUSINESS
-            </text>
+            <image href="/auxgens-logo-transparent.png" x={CX - 118} y={CX - 118} width={236} height={236} />
           </svg>
         </Reveal>
       </div>

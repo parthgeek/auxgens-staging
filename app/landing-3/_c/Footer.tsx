@@ -1,4 +1,4 @@
-import { Mark } from "./Nav";
+import { Logo } from "./Nav";
 
 const cols = [
   {
@@ -36,10 +36,8 @@ export default function Footer() {
         <div className="ax-footer-top">
           <div className="ax-footer-brand">
             <a href="/landing-3" className="ax-nav-brand" aria-label="Auxgens home">
-              <Mark size={36} />
-              <span>Auxgens</span>
+              <Logo size={68} />
             </a>
-            <p>Securing today for a better tomorrow.</p>
             <a href="mailto:contact@auxgens.net" className="ax-footer-mail">
               contact@auxgens.net
             </a>
