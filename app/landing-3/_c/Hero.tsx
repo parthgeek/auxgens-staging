@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { PiArrowLeft, PiArrowRight } from "react-icons/pi";
 import IsoPlatform from "./IsoPlatform";
 import Layers from "./heroes/Layers";
 import ServicesGlobe from "./ServicesGlobe";
@@ -14,19 +15,26 @@ const slides = [
   { id: "services", name: "Security services", C: ServicesGlobe },
 ];
 
+/* slides travel the way the arrow points */
+const slide = {
+  enter: (dir: number) => ({ opacity: 0, x: 28 * dir }),
+  show: { opacity: 1, x: 0 },
+  exit: (dir: number) => ({ opacity: 0, x: -28 * dir }),
+};
+
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const visualY = useSpring(useTransform(scrollYProgress, [0, 1], [0, 80]), { stiffness: 60, damping: 24 });
-  const [i, setI] = useState(0);
+  const [{ i, dir }, setSlide] = useState({ i: 0, dir: 1 });
   const [held, setHeld] = useState(false);
-  const next = () => setI((n) => (n + 1) % slides.length);
+  const go = (d: 1 | -1) => setSlide((s) => ({ i: (s.i + d + slides.length) % slides.length, dir: d }));
 
   // rotate on a timer, but never while someone is pointing at or dragging the animation
   useEffect(() => {
     if (held || reduce) return;
-    const t = setTimeout(next, SLIDE_MS);
+    const t = setTimeout(() => go(1), SLIDE_MS);
     return () => clearTimeout(t);
   }, [i, held, reduce]);
 
@@ -87,26 +95,36 @@ export default function Hero() {
               onPointerLeave={() => setHeld(false)}
               onPointerCancel={() => setHeld(false)}
             >
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" custom={dir}>
                 <motion.div
                   key={id}
                   className={`hx-slot hx-slot-${id}`}
-                  initial={{ opacity: 0, x: 28 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -28 }}
+                  custom={dir}
+                  variants={slide}
+                  initial="enter"
+                  animate="show"
+                  exit="exit"
                   transition={{ duration: 0.4, ease: EASE_OUT }}
                 >
                   <Visual />
                 </motion.div>
               </AnimatePresence>
             </div>
-            <button type="button" className="hx-name" onClick={next} aria-label={`${name}. Show next`}>
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.span key={id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.4, ease: EASE_OUT }}>
-                  {name}
-                </motion.span>
-              </AnimatePresence>
-            </button>
+            <div className="hx-nav">
+              <button type="button" className="hx-arrow" onClick={() => go(-1)} aria-label="Previous animation">
+                <PiArrowLeft aria-hidden="true" />
+              </button>
+              <div className="hx-name">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span key={id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.4, ease: EASE_OUT }}>
+                    {name}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
+              <button type="button" className="hx-arrow" onClick={() => go(1)} aria-label="Next animation">
+                <PiArrowRight aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </motion.div>
       </div>

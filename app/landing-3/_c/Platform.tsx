@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { PiPauseFill, PiPlayFill, PiSpeakerHighFill, PiSpeakerSlashFill } from "react-icons/pi";
-import Frameworks from "./Frameworks";
-import { Eyebrow, Lines, Reveal } from "./ui";
+import Frameworks, { FrameworksIntro } from "./Frameworks";
 
 /** CISOPrime film. Plays muted while on screen; sound is the visitor's choice. */
 export default function Platform() {
@@ -49,30 +48,9 @@ export default function Platform() {
   };
 
   return (
-    <section className="ax-section ax-platform" id="platform">
-      <div className="ax-wrap ax-center-head">
-        <Reveal y={14}>
-          <Eyebrow tone="dark">Auxgens brings CISOPrime</Eyebrow>
-        </Reveal>
-        <h2 className="ax-h2">
-          <Lines
-            lines={[
-              <>Prove posture. Pass&nbsp;audits.</>,
-              <span className="ax-grad" key="g">
-                Defend every decision.
-              </span>,
-            ]}
-          />
-        </h2>
-        <Reveal delay={0.15}>
-          <p className="ax-lead">
-            A cyber and AI risk governance and assurance platform that connects existing security investments to
-            executive decisions, clear accountability and evidence.
-          </p>
-        </Reveal>
-      </div>
-
+    <section className="ax-section ax-platform" id="platform" aria-label="CISOPrime">
       <div className="ax-wrap">
+        <Frameworks />
         <div className="ax-film">
           <video
             ref={video}
@@ -99,7 +77,7 @@ export default function Platform() {
             </button>
           </div>
         </div>
-        <Frameworks />
+        <FrameworksIntro />
       </div>
     </section>
   );

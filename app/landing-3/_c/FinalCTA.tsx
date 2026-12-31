@@ -1,9 +1,17 @@
 "use client";
 
+import { useState } from "react";
 import Blocks from "./Blocks";
 import { Button, Eyebrow, Lines, Reveal } from "./ui";
 
+/* CTA colour candidates. The switcher is a temporary preview control for choosing one. */
+const options = [
+  { id: "purple", name: "Purple" },
+  { id: "white", name: "White" },
+];
+
 export default function FinalCTA() {
+  const [v, setV] = useState("purple");
   return (
     <section className="ax-cta" id="contact">
       <div className="ax-wrap ax-cta-inner">
@@ -34,8 +42,15 @@ export default function FinalCTA() {
         </Reveal>
       </div>
 
-      <div className="ax-cta-blocks">
+      <div className={`ax-cta-blocks is-${v}`}>
         <Blocks />
+        <div className="ax-cta-pick" role="group" aria-label="Preview block colour">
+          {options.map((o, n) => (
+            <button key={o.id} type="button" aria-pressed={v === o.id} onClick={() => setV(o.id)}>
+              Option {n + 1} · {o.name}
+            </button>
+          ))}
+        </div>
       </div>
     </section>
   );

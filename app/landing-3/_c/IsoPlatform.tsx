@@ -50,6 +50,9 @@ const core = [
 ];
 const logoAt = P(0, 0, 58);
 
+/* half the pill width: 13px mono caps are 8.6 wide each, plus the dot and padding */
+const tagHalf = (k: string) => Math.round(k.length * 4.3 + 17.5);
+
 // floor grid
 const GRID: string[] = [];
 for (let i = -6; i <= 6; i++) {
@@ -135,11 +138,13 @@ export default function IsoPlatform() {
               <polygon points={s.faces.right} className="ax-iso-m-r" />
               <polygon points={s.faces.top} className="ax-iso-m-t" />
               <g transform={`translate(${s.label[0]} ${s.label[1]})`} className="ax-iso-tag">
-                <rect x={-(s.k.length * 3.9 + 22)} y="-15" width={s.k.length * 7.8 + 44} height="26" rx="13" />
-                <circle cx={-(s.k.length * 3.9 + 8)} cy="-2" r="3" />
-                <text x="4" y="2.5" textAnchor="middle">
-                  {s.k}
-                </text>
+                <g className="ax-iso-tag-in">
+                  <rect x={-tagHalf(s.k)} y="-15" width={tagHalf(s.k) * 2} height="26" rx="13" />
+                  <circle cx={13 - tagHalf(s.k)} cy="-2" r="3" />
+                  <text x={23 - tagHalf(s.k)} y="2.5">
+                    {s.k}
+                  </text>
+                </g>
               </g>
             </motion.g>
           ))}

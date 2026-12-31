@@ -986,9 +986,9 @@
 .ax-iso-threat { fill: var(--ax-red); }
 .ax-iso-threat-trail { stroke: rgba(216, 71, 62, 0.18); stroke-width: 1; stroke-dasharray: 2 6; fill: none; }
 .ax-iso-hit { fill: none; stroke: var(--ax-brand); stroke-width: 2; }
-.ax-iso-m-t { fill: #ffffff; stroke: rgba(13, 26, 17, 0.14); stroke-width: 1; }
-.ax-iso-m-l { fill: #e7ede3; stroke: rgba(13, 26, 17, 0.12); stroke-width: 1; }
-.ax-iso-m-r { fill: #d6e0d1; stroke: rgba(13, 26, 17, 0.12); stroke-width: 1; }
+.ax-iso-m-t { fill: #c6ecab; stroke: rgba(13, 26, 17, 0.14); stroke-width: 1; }
+.ax-iso-m-l { fill: #8fce6c; stroke: rgba(13, 26, 17, 0.12); stroke-width: 1; }
+.ax-iso-m-r { fill: #68b04b; stroke: rgba(13, 26, 17, 0.12); stroke-width: 1; }
 .ax-iso-tag rect { fill: #fff; stroke: rgba(13, 26, 17, 0.12); filter: drop-shadow(0 4px 10px rgba(13, 26, 17, 0.1)); }
 .ax-iso-tag circle { fill: var(--ax-brand); }
 .ax-iso-tag text { font-family: var(--ax-monof); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; fill: var(--ax-ink); }
@@ -1371,7 +1371,7 @@
 }
 @media (max-width: 767px) {
   .ax-hero-merged .ax-iso-tag { display: block; }
-  .ax-hero-merged .ax-iso-tag text { font-size: 16px; }
+  .ax-hero-merged .ax-iso-tag-in { transform: scale(1.22); }
 }
 @media (max-width: 1199px) {
   .ax-hero-merged .ax-iso-card-a, .ax-hero-merged .ax-iso-card-b { display: none; }
@@ -1705,8 +1705,8 @@
   .ax-office-time { align-items: flex-start; }
 }
 
-/* footer wordmark more visible */
-.ax-footer-word { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.14) 90%); line-height: 1; padding-bottom: 0.08em; margin-top: 2.5rem; } /* room for the g descender */
+/* footer wordmark: bright at the top, gone by the baseline */
+.ax-footer-word { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 15%, rgba(255, 255, 255, 0.2) 48%, rgba(255, 255, 255, 0) 80%); line-height: 1; padding-bottom: 0.08em; margin-top: 2.5rem; } /* room for the g descender */
 
 /* statement: four set lines, sized to stay four on phones */
 .ax-statement-line { display: block; }
@@ -1719,9 +1719,12 @@
 .hx-stage { position: relative; aspect-ratio: 1 / 0.86; display: grid; place-items: center; }
 .hx-slot-services { width: 88%; }
 .hx-slot-layers .hx-layers { aspect-ratio: 1 / 0.86; }
-.hx-name { display: block; margin: 0.8rem auto 0; padding: 0.4rem 1rem; border: 0; background: none; font: inherit; font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; color: var(--ax-ink); cursor: pointer; }
+.hx-nav { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin-top: 0.8rem; }
+.hx-name { min-width: 10.5rem; text-align: center; font-size: 1.05rem; font-weight: 500; letter-spacing: -0.01em; color: var(--ax-ink); }
+.ax .hx-arrow { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font-size: 1.1rem; color: var(--ax-ink); background: #fff; box-shadow: inset 0 0 0 1px var(--ax-hair), var(--ax-shadow); transition: background 0.3s, color 0.3s; }
+.ax .hx-arrow:hover { background: var(--ax-brand-deep); color: #fff; }
 .hx-name span { display: block; }
-.hx-name:focus-visible { outline: 2px solid var(--ax-brand); outline-offset: 2px; border-radius: 8px; }
+.hx-arrow:focus-visible { outline: 2px solid var(--ax-brand); outline-offset: 2px; }
 
 /* services: every card the same size */
 .ax-services { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 14px; }
@@ -1796,7 +1799,14 @@
 .ax-blocks-pkt { fill: #b7ec8f; }
 .ax-block polygon { stroke: rgba(10, 36, 21, 0.35); stroke-width: 0.8; stroke-linejoin: round; }
 .ax-block .t { fill: #3d8a55; } .ax-block .l { fill: #2a6a42; } .ax-block .r { fill: #1f5235; }
+.ax-block.is-cap polygon { transition: fill 0.5s var(--ax-ease); }
 .ax-block.is-cap .t { fill: #f2f7f0; } .ax-block.is-cap .l { fill: #cfe0cd; } .ax-block.is-cap .r { fill: #adc6ad; }
+.is-purple .ax-block.is-cap .t { fill: #b99af8; } .is-purple .ax-block.is-cap .l { fill: #8f63ea; } .is-purple .ax-block.is-cap .r { fill: #6d43c6; }
+.ax-cta-pick { position: relative; display: flex; width: max-content; margin: 1.2rem auto 0; padding: 4px; border-radius: 999px; background: rgba(8, 30, 18, 0.45); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); pointer-events: auto; }
+.ax .ax-cta-pick button { min-height: 40px; padding: 0 1.05rem; border-radius: 999px; font-size: 0.85rem; font-weight: 500; color: #d0e0d2; transition: background 0.3s, color 0.3s; }
+.ax .ax-cta-pick button:hover { color: #fff; }
+.ax .ax-cta-pick button[aria-pressed="true"] { background: #fff; color: var(--ax-ink); }
+.ax-cta-pick button:focus-visible { outline: 2px solid var(--ax-lime); outline-offset: 2px; }
 .ax-block.is-core .t { fill: #a5e07c; } .ax-block.is-core .l { fill: #72b84a; } .ax-block.is-core .r { fill: #569537; }
 .ax-blocks-col { animation: ax-col 5s ease-in-out infinite; }
 .ax-block .t { animation: ax-top 5s ease-in-out infinite; }
@@ -1814,7 +1824,8 @@
 @media (max-width: 860px) { .hx-slot-services .ax-sglobe-cap span { display: none; } }
 
 /* CISOPrime as the hub for every compliance framework */
-.ax-prime { max-width: 1120px; margin: clamp(4.5rem, 7vw, 6.5rem) auto 0; scroll-margin-top: 110px; }
+.ax-prime { max-width: 1120px; margin: 0 auto clamp(2rem, 3.5vw, 3rem); scroll-margin-top: 110px; }
+.ax-prime-foot { max-width: 1120px; margin: clamp(3.5rem, 5vw, 5rem) auto 0; }
 .ax-prime-head { text-align: center; margin-bottom: 2.4rem; }
 .ax-prime-head h3 { font-size: clamp(1.75rem, 3.2vw, 2.9rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.12; color: #f2f7f0; }
 .ax-prime-head h3 em { color: #a5e07c; }
@@ -1839,8 +1850,11 @@
   .ax-prime-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .ax-prime-grid li { padding: 1rem 0.9rem; }
   .ax-prime-grid strong { font-size: 1.02rem; }
+  .ax-prime-head h3 { font-size: clamp(1.25rem, 6.2vw, 1.75rem); }
   .ax-prime-tick { right: 0.7rem; top: 0.95rem; width: 20px; height: 20px; }
   .ax-prime-checks > span { width: 100%; margin: 0; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { .ax-prime-wires circle { display: none; } }
 @media (max-width: 860px) { .ax-logos .ax-mono { white-space: normal; line-height: 1.7; text-align: center; max-width: 100%; } }
+/* smallest phones: keep the announcement clear of the nav below it */
+@media (max-width: 374px) { .ax-announce { font-size: 0.66rem; row-gap: 0; padding-block: 0.4rem; } .ax-announce-tag { display: none; } }

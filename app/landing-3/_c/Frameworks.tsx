@@ -12,24 +12,10 @@ const wires = [0, 1, 2, 3, 4].map((i) => {
   return x === 560 ? "M560 0 V84" : `M560 0 V22 Q560 42 ${560 + Math.sign(x - 560) * 20} 42 H${x - Math.sign(x - 560) * 20} Q${x} 42 ${x} 62 V84`;
 });
 
-/** CISOPrime as the hub for every framework Auxgens delivers against. */
+/** CISOPrime as the hub for every framework Auxgens delivers against. Sits above the film. */
 export default function Frameworks() {
   return (
     <div className="ax-prime" id="compliance">
-      <div className="ax-prime-head">
-        <h3>
-          <Lines
-            lines={[
-              <span key="a">One platform for every audit.</span>,
-              <em key="b">Ten frameworks, always ready.</em>,
-            ]}
-          />
-        </h3>
-        <Reveal delay={0.15}>
-          <p>CISOPrime maps your controls once, keeps the evidence current, and has it ready when the auditor asks.</p>
-        </Reveal>
-      </div>
-
       <div className="ax-prime-hub">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/cisoprime-logo.png" alt="CISOPrime" width={640} height={179} />
@@ -62,7 +48,27 @@ export default function Frameworks() {
           </motion.li>
         ))}
       </ul>
+    </div>
+  );
+}
 
+/** What the hub means, plus the self-assessments. Sits below the film. */
+export function FrameworksIntro() {
+  return (
+    <div className="ax-prime-foot">
+      <div className="ax-prime-head">
+        <h3>
+          <Lines
+            lines={[
+              <span key="a">One platform for every audit.</span>,
+              <em key="b">Ten frameworks, always ready.</em>,
+            ]}
+          />
+        </h3>
+        <Reveal delay={0.15}>
+          <p>CISOPrime maps your controls once, keeps the evidence current, and has it ready when the auditor asks.</p>
+        </Reveal>
+      </div>
       <div className="ax-prime-checks">
         <span>Free self-assessments</span>
         {frameworkSummaries.map((f) => (
