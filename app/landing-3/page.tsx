@@ -4,7 +4,7 @@ import Hero from "./_c/Hero";
 import Logos from "./_c/Logos";
 import Platform from "./_c/Platform";
 import Statement from "./_c/Statement";
-import ShieldRings from "./_c/ShieldRings";
+import CIATriad from "./_c/CIATriad";
 import Capabilities from "./_c/Capabilities";
 import Method from "./_c/Method";
 import Proof from "./_c/Proof";
@@ -21,7 +21,7 @@ export default function LandingPage() {
         <Logos />
         <Platform />
         <Statement />
-        <ShieldRings />
+        <CIATriad />
         <Capabilities />
         <Method />
         <Proof />
