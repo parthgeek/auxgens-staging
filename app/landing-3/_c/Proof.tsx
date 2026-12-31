@@ -70,7 +70,7 @@ export default function Proof() {
         <div className="ax-why">
           <div>
             <div className="ax-section-meta">
-              <span className="ax-index">06</span>
+              <span className="ax-index">05</span>
               <Eyebrow>Why Auxgens</Eyebrow>
             </div>
             <h2 className="ax-h2">

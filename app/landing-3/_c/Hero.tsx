@@ -3,17 +3,15 @@
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import IsoPlatform from "./IsoPlatform";
-import AttackPath from "./heroes/AttackPath";
 import Layers from "./heroes/Layers";
-import LiveConsole from "./heroes/LiveConsole";
+import ServicesGlobe from "./ServicesGlobe";
 import { Button, EASE_OUT, Eyebrow, Lines, Reveal } from "./ui";
 
-/* Hero animation candidates. The switcher is a temporary preview control for choosing one. */
-const variants = [
-  { id: "a", name: "Isometric platform", C: IsoPlatform },
-  { id: "b", name: "Security layers", C: Layers },
-  { id: "c", name: "Attack path", C: AttackPath },
-  { id: "d", name: "Live console", C: LiveConsole },
+const SLIDE_MS = 8000;
+const slides = [
+  { id: "platform", name: "Security platform", C: IsoPlatform },
+  { id: "layers", name: "Security layers", C: Layers },
+  { id: "services", name: "Security services", C: ServicesGlobe },
 ];
 
 export default function Hero() {
@@ -21,17 +19,18 @@ export default function Hero() {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const visualY = useSpring(useTransform(scrollYProgress, [0, 1], [0, 80]), { stiffness: 60, damping: 24 });
-  const [v, setV] = useState("a");
+  const [i, setI] = useState(0);
+  const [held, setHeld] = useState(false);
+  const next = () => setI((n) => (n + 1) % slides.length);
 
+  // rotate on a timer, but never while someone is pointing at or dragging the animation
   useEffect(() => {
-    const m = window.location.hash.match(/hero-([a-d])/);
-    if (m) setV(m[1]);
-  }, []);
-  const pick = (id: string) => {
-    setV(id);
-    window.history.replaceState(null, "", `#hero-${id}`);
-  };
-  const Visual = (variants.find((x) => x.id === v) ?? variants[0]).C;
+    if (held || reduce) return;
+    const t = setTimeout(next, SLIDE_MS);
+    return () => clearTimeout(t);
+  }, [i, held, reduce]);
+
+  const { id, name, C: Visual } = slides[i];
 
   return (
     <section className="ax-hero ax-hero-merged" ref={ref} id="top">
@@ -81,28 +80,35 @@ export default function Hero() {
           animate={{ opacity: 1 }}
           transition={{ duration: 1.8, delay: 0.2, ease: EASE_OUT }}
         >
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={v}
-              className={`hx-slot hx-slot-${v}`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.35 }}
+          <div className="hx-carousel" role="group" aria-roledescription="carousel" aria-label="Auxgens overview">
+            <div
+              className="hx-stage"
+              onPointerEnter={() => setHeld(true)}
+              onPointerLeave={() => setHeld(false)}
+              onPointerCancel={() => setHeld(false)}
             >
-              <Visual />
-            </motion.div>
-          </AnimatePresence>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={id}
+                  className={`hx-slot hx-slot-${id}`}
+                  initial={{ opacity: 0, x: 28 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -28 }}
+                  transition={{ duration: 0.4, ease: EASE_OUT }}
+                >
+                  <Visual />
+                </motion.div>
+              </AnimatePresence>
+            </div>
+            <button type="button" className="hx-name" onClick={next} aria-label={`${name}. Show next`}>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span key={id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.4, ease: EASE_OUT }}>
+                  {name}
+                </motion.span>
+              </AnimatePresence>
+            </button>
+          </div>
         </motion.div>
-      </div>
-
-      <div className="hx-switch" role="tablist" aria-label="Preview hero animation">
-        <span>Hero animation</span>
-        {variants.map((x) => (
-          <button key={x.id} type="button" role="tab" aria-selected={v === x.id} className={v === x.id ? "is-on" : ""} onClick={() => pick(x.id)}>
-            <b>{x.id.toUpperCase()}</b> {x.name}
-          </button>
-        ))}
       </div>
     </section>
   );

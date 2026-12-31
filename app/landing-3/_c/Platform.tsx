@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { PiPauseFill, PiPlayFill, PiSpeakerHighFill, PiSpeakerSlashFill } from "react-icons/pi";
+import Frameworks from "./Frameworks";
 import { Eyebrow, Lines, Reveal } from "./ui";
 
 /** CISOPrime film. Plays muted while on screen; sound is the visitor's choice. */
@@ -98,6 +99,7 @@ export default function Platform() {
             </button>
           </div>
         </div>
+        <Frameworks />
       </div>
     </section>
   );

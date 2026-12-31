@@ -62,7 +62,7 @@ export default function ShieldRings() {
   const p = pillars[active];
 
   return (
-    <section className="ax-section ax-rings" id="platform">
+    <section className="ax-section ax-rings" id="pillars">
       <div className="ax-wrap ax-rings-grid" ref={ref}>
         <div className="ax-rings-copy">
           <div className="ax-section-meta">

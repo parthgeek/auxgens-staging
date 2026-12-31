@@ -5,10 +5,10 @@ import { useEffect, useState } from "react";
 import { EASE_OUT } from "./ui";
 
 const links = [
-  { href: "#platform", label: "Platform" },
+  { href: "#platform", label: "CISOPrime" },
+  { href: "#compliance", label: "Compliance" },
   { href: "#capabilities", label: "Capabilities" },
   { href: "#method", label: "Method" },
-  { href: "#compliance", label: "Compliance" },
   { href: "/about-us", label: "Company" },
 ];
 

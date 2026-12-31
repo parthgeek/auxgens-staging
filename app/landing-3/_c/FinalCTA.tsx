@@ -1,70 +1,11 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
-import DefenseSphere from "./DefenseSphere";
-import ServicesGlobe from "./ServicesGlobe";
-import { Button, EASE_OUT, Eyebrow, Lines, Reveal } from "./ui";
-
-/* CTA visual candidates. The switcher is a temporary preview control for choosing one. */
-const options = [
-  { id: "a", name: "Services globe" },
-  { id: "b", name: "Defence sphere" },
-];
-
-const hud = [
-  { label: "Monitor", cls: "ax-hud-a" },
-  { label: "Protect", cls: "ax-hud-b" },
-  { label: "Recover", cls: "ax-hud-c" },
-];
+import Blocks from "./Blocks";
+import { Button, Eyebrow, Lines, Reveal } from "./ui";
 
 export default function FinalCTA() {
-  const [v, setV] = useState("a");
-
-  // Services globe is always the default; the switcher only previews option B.
-  const pick = (id: string) => setV(id);
-
   return (
-    <section className={`ax-cta ax-cta-v-${v}`} id="contact">
-      <AnimatePresence mode="wait">
-        {v === "a" ? (
-          <motion.div
-            key="a"
-            className="ax-cta-sphere ax-cta-globe"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-          >
-            <ServicesGlobe />
-          </motion.div>
-        ) : (
-          <motion.div
-            key="b"
-            className="ax-cta-sphere ax-cta-defence"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-          >
-            <DefenseSphere density={800} threatRate={2.2} />
-            {hud.map((h, i) => (
-              <motion.span
-                key={h.label}
-                className={`ax-hud ${h.cls}`}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.3 + i * 0.15, ease: EASE_OUT }}
-              >
-                <i aria-hidden="true" />
-                {String(i + 1).padStart(2, "0")} · {h.label}
-              </motion.span>
-            ))}
-            <span className="ax-hud-caption">Shield simulation · threats neutralised at the perimeter</span>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
+    <section className="ax-cta" id="contact">
       <div className="ax-wrap ax-cta-inner">
         <Reveal y={16}>
           <Eyebrow tone="dark">Talk to a security lead</Eyebrow>
@@ -93,13 +34,8 @@ export default function FinalCTA() {
         </Reveal>
       </div>
 
-      <div className="hx-switch ax-cta-switch" role="tablist" aria-label="Preview CTA visual">
-        <span>CTA visual</span>
-        {options.map((o) => (
-          <button key={o.id} type="button" role="tab" aria-selected={v === o.id} className={v === o.id ? "is-on" : ""} onClick={() => pick(o.id)}>
-            <b>{o.id.toUpperCase()}</b> {o.name}
-          </button>
-        ))}
+      <div className="ax-cta-blocks">
+        <Blocks />
       </div>
     </section>
   );

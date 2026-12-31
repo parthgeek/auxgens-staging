@@ -191,7 +191,7 @@ export default function ServicesGlobe() {
 
     const layout = () => {
       D = Math.max(240, box.clientWidth);
-      R = D * 0.34;
+      R = D * 0.38;
       const dpr = Math.min(devicePixelRatio || 1, 2);
       canvas.width = D * dpr;
       canvas.height = D * dpr;
@@ -343,16 +343,10 @@ export default function ServicesGlobe() {
       const c0 = D / 2;
 
       // atmosphere
-      let g = ctx.createRadialGradient(c0, c0, R * 0.9, c0, c0, R * 1.42);
+      let g = ctx.createRadialGradient(c0, c0, R * 0.9, c0, c0, R * 1.28);
       g.addColorStop(0, "rgba(4,214,129,.2)");
       g.addColorStop(0.4, "rgba(21,171,126,.07)");
-      g.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, D, D);
-      g = ctx.createRadialGradient(c0 - R * 0.4, c0 - R * 0.4, 0, c0 - R * 0.4, c0 - R * 0.4, R * 1.05);
-      g.addColorStop(0, "rgba(139,92,246,.2)");
-      g.addColorStop(0.6, "rgba(139,92,246,.06)");
-      g.addColorStop(1, "rgba(139,92,246,0)");
+      g.addColorStop(1, "rgba(21,171,126,0)");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, D, D);
       // body
@@ -366,7 +360,7 @@ export default function ServicesGlobe() {
       ctx.fill();
       ctx.save();
       const rg = ctx.createLinearGradient(c0 - R, c0 - R, c0 + R, c0 + R);
-      rg.addColorStop(0, "rgba(155,123,255,.75)");
+      rg.addColorStop(0, "rgba(183,236,143,.9)");
       rg.addColorStop(0.5, "rgba(4,214,129,.55)");
       rg.addColorStop(1, "rgba(4,214,129,.55)");
       ctx.strokeStyle = rg;
